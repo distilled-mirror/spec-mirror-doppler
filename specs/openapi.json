@@ -3554,6 +3554,16 @@
                     "type": "boolean",
                     "description": "Whether or not to enable personal configs for the environment",
                     "default": false
+                  },
+                  "default_secret_visibility": {
+                    "type": "string",
+                    "description": "The visibility given to new secrets in the environment",
+                    "enum": [
+                      "masked",
+                      "unmasked",
+                      "restricted"
+                    ],
+                    "default": "masked"
                   }
                 }
               }
@@ -3718,7 +3728,16 @@
                   },
                   "personal_configs": {
                     "type": "boolean",
-                    "description": "Whether or not to enable personal configs for the environment"
+                    "description": "Whether or not to enable personal configs for the environment. Unchanged when omitted."
+                  },
+                  "default_secret_visibility": {
+                    "type": "string",
+                    "description": "The visibility given to new secrets in the environment. Existing secrets are not changed. Unchanged when omitted.",
+                    "enum": [
+                      "masked",
+                      "unmasked",
+                      "restricted"
+                    ]
                   }
                 }
               }

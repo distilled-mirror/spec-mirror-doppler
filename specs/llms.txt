@@ -459,6 +459,7 @@
 - [Workplace User](https://docs.doppler.com/reference/audit-get_user.md): Get a specific user in a workplace
 
 ## Changelog
+- [November 2026](https://docs.doppler.com/changelog/november-2026.md)
 - [October 2026](https://docs.doppler.com/changelog/october-2026.md)
 - [September 2026](https://docs.doppler.com/changelog/september-2026.md)
 - [August 2026](https://docs.doppler.com/changelog/august-2026.md)
@@ -468,4 +469,3 @@
 - [April 2026](https://docs.doppler.com/changelog/april-2026.md)
 - [March 2026](https://docs.doppler.com/changelog/march-2026.md)
 - [February 2026](https://docs.doppler.com/changelog/february-2026.md)
-- [January 2026](https://docs.doppler.com/changelog/january-2026.md)

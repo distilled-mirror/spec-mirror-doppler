@@ -1,5 +1,5 @@
 ---
-updatedAt: 2025-05-29T17:01:27.000Z
+updatedAt: 2026-12-08T23:22:34.000Z
 agentTools:
   projectIndex: https://docs.doppler.com/llms.txt
 ---
@@ -77,7 +77,16 @@ Environment
                   },
                   "personal_configs": {
                     "type": "boolean",
-                    "description": "Whether or not to enable personal configs for the environment"
+                    "description": "Whether or not to enable personal configs for the environment. Unchanged when omitted."
+                  },
+                  "default_secret_visibility": {
+                    "type": "string",
+                    "description": "The visibility given to new secrets in the environment. Existing secrets are not changed. Unchanged when omitted.",
+                    "enum": [
+                      "masked",
+                      "unmasked",
+                      "restricted"
+                    ]
                   }
                 }
               }
