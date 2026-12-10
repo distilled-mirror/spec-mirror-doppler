@@ -149,7 +149,8 @@
 
 ## Documentation: Workplace
 - [Workplace Structure](https://docs.doppler.com/docs/workplace-structure.md): Learn how to structure your projects and configs most effectively inside a workplace.
-- [Workplace Settings](https://docs.doppler.com/docs/workplace-settings.md): Manage your workplace's details, domains, log forwarding, project features, project tags, encryption, email notifications, and more.
+- [Workplace Settings](https://docs.doppler.com/docs/workplace-settings.md): Manage your workplace's details, domains, log forwarding, project features, deletion recovery, project tags, encryption, email notifications, and more.
+- [Deletion Recovery](https://docs.doppler.com/docs/deletion-recovery.md): Restore deleted projects, environments, and configs during your workplace's recovery window.
 - [Default Project Environments](https://docs.doppler.com/docs/default-environments.md): Learn how to define a default environment structure every new project will use.
 - [Domain Verification](https://docs.doppler.com/docs/domain-verification.md): Verify your workplace domain to restrict account Single Sign-On to that domain.
 - [Activity Logs](https://docs.doppler.com/docs/workplace-logs.md)
