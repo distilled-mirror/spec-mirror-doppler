@@ -1,5 +1,5 @@
 ---
-updatedAt: 2026-12-08T23:22:34.000Z
+updatedAt: 2026-12-09T16:55:34.000Z
 agentTools:
   projectIndex: https://docs.doppler.com/llms.txt
 ---
