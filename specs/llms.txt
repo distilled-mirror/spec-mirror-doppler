@@ -51,6 +51,7 @@
 
 ## Documentation: Integrations
 - [Integration Access Scoping](https://docs.doppler.com/docs/integration-access-scoping.md): Learn how to control who can create and use integration connections
+- [Integration Logs](https://docs.doppler.com/docs/integration-logs.md): See the requests Doppler makes to your integrations' services
 - [Automated Syncs](https://docs.doppler.com/docs/integrations.md): Numerous ways to integrate Doppler
   - AWS
     - [AWS Parameter Store](https://docs.doppler.com/docs/aws-parameter-store.md): Sync environment variables to AWS Parameter Store.
@@ -366,6 +367,10 @@
 - [Add](https://docs.doppler.com/reference/add.md)
 - [Update](https://docs.doppler.com/reference/update-2.md)
 - [Delete](https://docs.doppler.com/reference/delete-1.md)
+
+## API Reference: Integration Logs
+- [List](https://docs.doppler.com/reference/integration-logs-list.md): List the requests Doppler made through an integration connection, newest first. Logs past your plan's retention period aren't returned. Requests made for configs whose logs you can't view are left…
+- [Retrieve](https://docs.doppler.com/reference/integration-logs-retrieve.md): Retrieve an integration log, including its request and response headers and bodies. Credential headers and request bodies are redacted.
 
 ## API Reference: Secrets Sync
 - [Create](https://docs.doppler.com/reference/syncs-create.md): Create a new secrets sync.

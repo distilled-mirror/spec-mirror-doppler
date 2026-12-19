@@ -1,6 +1,6 @@
 {
   "source": "https://docs.doppler.com/llms.txt",
-  "count": 153,
+  "count": 155,
   "pages": [
     {
       "page": "https://docs.doppler.com/reference/activity_logs-list",
@@ -291,6 +291,16 @@
       "page": "https://docs.doppler.com/reference/groups-update",
       "markdown": "https://docs.doppler.com/reference/groups-update.md",
       "file": "reference/groups-update.md"
+    },
+    {
+      "page": "https://docs.doppler.com/reference/integration-logs-list",
+      "markdown": "https://docs.doppler.com/reference/integration-logs-list.md",
+      "file": "reference/integration-logs-list.md"
+    },
+    {
+      "page": "https://docs.doppler.com/reference/integration-logs-retrieve",
+      "markdown": "https://docs.doppler.com/reference/integration-logs-retrieve.md",
+      "file": "reference/integration-logs-retrieve.md"
     },
     {
       "page": "https://docs.doppler.com/reference/integrations-create",
