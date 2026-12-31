@@ -1,183 +1,28 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Doppler API",
-    "version": "3",
-    "description": "Assembled from per-operation OpenAPI snippets in https://docs.doppler.com/llms.txt. Doppler does not publish a first-party OpenAPI document."
+    "title": "core",
+    "version": "4"
   },
   "servers": [
     {
-      "url": "https://api.doppler.com"
+      "url": "https://api.doppler.com/"
     }
   ],
+  "components": {
+    "securitySchemes": {
+      "sec0": {
+        "type": "oauth2",
+        "flows": {}
+      }
+    }
+  },
   "security": [
     {
-      "bearerAuth": []
+      "sec0": []
     }
   ],
-  "tags": [],
   "paths": {
-    "/v1/share/secrets/encrypted": {
-      "post": {
-        "summary": "E2E Encrypted",
-        "description": "Generate a Doppler Share link by sending an encrypted secret. The receive flow the user goes through will be end-to-end encrypted where the encrypted secret will be decrypted on the browser.",
-        "operationId": "share-secret-encrypted",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "encrypted_secret",
-                  "hashed_password",
-                  "encryption_kdf",
-                  "encryption_salt_rounds"
-                ],
-                "properties": {
-                  "encrypted_secret": {
-                    "type": "string",
-                    "description": "Ecrypted secret using AES-GCM with a symmetric key derived from a cryptographically random 64 character passphrase using PBKDF2. 1,000,000 salt rounds required. Then base64 encode the encrypted secret.",
-                    "default": "<BASE64 ENCODED, ENCRYPTED SECRET>"
-                  },
-                  "hashed_password": {
-                    "type": "string",
-                    "description": "SHA256 hash of the password. This is NOT the hash of the derived encryption key.",
-                    "default": "<SHA256 HASH>"
-                  },
-                  "expire_views": {
-                    "type": "integer",
-                    "description": "Number of views before the link expires. Valid ranges: 1 to 50. -1 for unlimited.",
-                    "default": 1,
-                    "format": "int32"
-                  },
-                  "expire_days": {
-                    "type": "integer",
-                    "description": "Number of days before the link expires. Valid range: 1 to 90.",
-                    "default": 1,
-                    "format": "int32"
-                  },
-                  "encryption_kdf": {
-                    "type": "string",
-                    "description": "The key derivation function used. Must by \"pbkdf2\".",
-                    "default": "pbkdf2"
-                  },
-                  "encryption_salt_rounds": {
-                    "type": "integer",
-                    "description": "Number of salt rounds used by KDF. Must be \"1000000\".",
-                    "default": 1000000,
-                    "format": "int32"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "200",
-            "content": {
-              "application/json": {
-                "examples": {
-                  "Result": {
-                    "value": "{\n  \"url\": \"https://share.doppler.com/s/oarjigpajqtodoqefoua9o1iisdfaocgfbulmaez#GZPgKEngtasgXHftCjimCwjPquZV7qwwzo8qb1m7rgvjlWXFr8C5jHOuXtxW1SBC\",\n  \"success\": true\n}"
-                  }
-                },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "url": {
-                      "type": "string",
-                      "example": "https://share.doppler.com/s/oarjigpajqtodoqefoua9o1iisdfaocgfbulmaez#GZPgKEngtasgXHftCjimCwjPquZV7qwwzo8qb1m7rgvjlWXFr8C5jHOuXtxW1SBC"
-                    },
-                    "success": {
-                      "type": "boolean",
-                      "example": true,
-                      "default": true
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "deprecated": false
-      }
-    },
-    "/v1/share/secrets/plain": {
-      "post": {
-        "summary": "Plain Text",
-        "description": "Generate a Doppler Share link by sending a plain text secret. This endpoint is not end-to-end encrypted as you are sending the secret in plain text. At no point do we store the plain text secret or the password in our systems. The receive flow the user goes through will be end-to-end encrypted where the encrypted secret will be decrypted on the browser.",
-        "operationId": "share-secret",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "secret"
-                ],
-                "properties": {
-                  "secret": {
-                    "type": "string",
-                    "description": "Plain text secret to share.",
-                    "default": "TEST SECRET"
-                  },
-                  "expire_views": {
-                    "type": "integer",
-                    "description": "Number of views before the link expires. Valid ranges: 1 to 50. -1 for unlimited.",
-                    "default": 1,
-                    "format": "int32"
-                  },
-                  "expire_days": {
-                    "type": "integer",
-                    "description": "Number of days before the link expires. Valid range: 1 to 90.",
-                    "default": 1,
-                    "format": "int32"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "200",
-            "content": {
-              "application/json": {
-                "examples": {
-                  "Result": {
-                    "value": "{\n  \"url\": \"https://share.doppler.com/s/oarjigpajqtodoqefoua9o1iisdfaocgfbulmaez\",\n  \"authenticated_url\": \"https://share.doppler.com/s/oarjigpajqtodoqefoua9o1iisdfaocgfbulmaez#GZPgKEngtasgXHftCjimCwjPquZV7qwwzo8qb1m7rgvjlWXFr8C5jHOuXtxW1SBC\",\n  \"password\": \"GZPgKEngtasgXHftCjimCwjPquZV7qwwzo8qb1m7rgvjlWXFr8C5jHOuXtxW1SBC\",\n  \"success\": true\n}"
-                  }
-                },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "url": {
-                      "type": "string",
-                      "example": "https://share.doppler.com/s/oarjigpajqtodoqefoua9o1iisdfaocgfbulmaez"
-                    },
-                    "authenticated_url": {
-                      "type": "string",
-                      "example": "https://share.doppler.com/s/oarjigpajqtodoqefoua9o1iisdfaocgfbulmaez#GZPgKEngtasgXHftCjimCwjPquZV7qwwzo8qb1m7rgvjlWXFr8C5jHOuXtxW1SBC"
-                    },
-                    "password": {
-                      "type": "string",
-                      "example": "GZPgKEngtasgXHftCjimCwjPquZV7qwwzo8qb1m7rgvjlWXFr8C5jHOuXtxW1SBC"
-                    },
-                    "success": {
-                      "type": "boolean",
-                      "example": true,
-                      "default": true
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "deprecated": false
-      }
-    },
     "/v3/auth/oidc": {
       "post": {
         "summary": "OIDC (Service Account Identity)",
@@ -3688,6 +3533,46 @@
         },
         "deprecated": false
       },
+      "delete": {
+        "summary": "Delete",
+        "description": "Environment",
+        "operationId": "environments-delete",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "query",
+            "description": "The project's name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "query",
+            "description": "The environment's slug",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n  success: true\n}"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false
+      },
       "put": {
         "summary": "Rename",
         "description": "Environment",
@@ -3782,46 +3667,6 @@
                         }
                       }
                     }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "deprecated": false
-      },
-      "delete": {
-        "summary": "Delete",
-        "description": "Environment",
-        "operationId": "environments-delete",
-        "parameters": [
-          {
-            "name": "project",
-            "in": "query",
-            "description": "The project's name",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "environment",
-            "in": "query",
-            "description": "The environment's slug",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "200",
-            "content": {
-              "application/json": {
-                "examples": {
-                  "Result": {
-                    "value": "{\n  success: true\n}"
                   }
                 }
               }
@@ -5966,60 +5811,6 @@
         },
         "deprecated": false
       },
-      "delete": {
-        "summary": "Delete",
-        "description": "",
-        "operationId": "project_members-delete",
-        "parameters": [
-          {
-            "name": "type",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "workplace_user",
-                "group",
-                "invite",
-                "service_account"
-              ]
-            }
-          },
-          {
-            "name": "slug",
-            "in": "path",
-            "description": "Member's slug",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "project",
-            "in": "query",
-            "description": "Project slug",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "204",
-            "content": {
-              "application/json": {
-                "examples": {
-                  "Result": {
-                    "value": ""
-                  }
-                }
-              }
-            }
-          }
-        },
-        "deprecated": false
-      },
       "patch": {
         "summary": "Update",
         "description": "Replaces every role the member holds on the project with the given role and environments. To change one of several roles, use the role assignment endpoints.",
@@ -6164,6 +5955,60 @@
                         }
                       }
                     }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false
+      },
+      "delete": {
+        "summary": "Delete",
+        "description": "",
+        "operationId": "project_members-delete",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "workplace_user",
+                "group",
+                "invite",
+                "service_account"
+              ]
+            }
+          },
+          {
+            "name": "slug",
+            "in": "path",
+            "description": "Member's slug",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "project",
+            "in": "query",
+            "description": "Project slug",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "204",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": ""
                   }
                 }
               }
@@ -6532,68 +6377,6 @@
           }
         }
       },
-      "delete": {
-        "summary": "Delete Role",
-        "description": "Remove one of the member's roles on the project. The member keeps any other roles.",
-        "operationId": "project_members-roles-delete",
-        "parameters": [
-          {
-            "name": "type",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "workplace_user",
-                "group",
-                "invite",
-                "service_account"
-              ]
-            }
-          },
-          {
-            "name": "slug",
-            "in": "path",
-            "description": "Member's slug",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "project",
-            "in": "query",
-            "description": "Project slug",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "role",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Identifier of the project role, e.g. `collaborator` or a custom role's identifier"
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "204",
-            "content": {
-              "application/json": {
-                "examples": {
-                  "Result": {
-                    "value": ""
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
       "patch": {
         "summary": "Update Role",
         "description": "Replace the environments and configs one of the member's roles applies to.",
@@ -6753,6 +6536,68 @@
                         }
                       }
                     }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Role",
+        "description": "Remove one of the member's roles on the project. The member keeps any other roles.",
+        "operationId": "project_members-roles-delete",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "workplace_user",
+                "group",
+                "invite",
+                "service_account"
+              ]
+            }
+          },
+          {
+            "name": "slug",
+            "in": "path",
+            "description": "Member's slug",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "project",
+            "in": "query",
+            "description": "Project slug",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "role",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Identifier of the project role, e.g. `collaborator` or a custom role's identifier"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "204",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": ""
                   }
                 }
               }
@@ -7387,53 +7232,6 @@
         },
         "deprecated": false
       },
-      "delete": {
-        "summary": "Delete",
-        "description": "",
-        "operationId": "project_roles-delete",
-        "parameters": [
-          {
-            "name": "role",
-            "in": "path",
-            "description": "The role's unique identifier",
-            "schema": {
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "204",
-            "content": {
-              "application/json": {
-                "examples": {
-                  "Result": {
-                    "value": ""
-                  }
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "404",
-            "content": {
-              "application/json": {
-                "examples": {
-                  "Result": {
-                    "value": "{}"
-                  }
-                },
-                "schema": {
-                  "type": "object",
-                  "properties": {}
-                }
-              }
-            }
-          }
-        },
-        "deprecated": false
-      },
       "patch": {
         "summary": "Update",
         "description": "",
@@ -7513,6 +7311,53 @@
                         }
                       }
                     }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false
+      },
+      "delete": {
+        "summary": "Delete",
+        "description": "",
+        "operationId": "project_roles-delete",
+        "parameters": [
+          {
+            "name": "role",
+            "in": "path",
+            "description": "The role's unique identifier",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "204",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": ""
                   }
                 }
               }
@@ -7873,65 +7718,6 @@
           }
         }
       },
-      "delete": {
-        "summary": "Delete",
-        "description": "Webhook",
-        "operationId": "webhooks-delete",
-        "parameters": [
-          {
-            "name": "project",
-            "in": "query",
-            "description": "The project's name",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "slug",
-            "in": "path",
-            "description": "Webhook's slug",
-            "schema": {
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "200",
-            "content": {
-              "application/json": {
-                "examples": {
-                  "Result": {
-                    "value": "{}"
-                  }
-                },
-                "schema": {
-                  "type": "object",
-                  "properties": {}
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "400",
-            "content": {
-              "application/json": {
-                "examples": {
-                  "Result": {
-                    "value": "{}"
-                  }
-                },
-                "schema": {
-                  "type": "object",
-                  "properties": {}
-                }
-              }
-            }
-          }
-        },
-        "deprecated": false
-      },
       "patch": {
         "summary": "Update",
         "description": "Webhook",
@@ -8022,6 +7808,65 @@
             }
           }
         },
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "400",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false
+      },
+      "delete": {
+        "summary": "Delete",
+        "description": "Webhook",
+        "operationId": "webhooks-delete",
+        "parameters": [
+          {
+            "name": "project",
+            "in": "query",
+            "description": "The project's name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "slug",
+            "in": "path",
+            "description": "Webhook's slug",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
         "responses": {
           "200": {
             "description": "200",
@@ -10594,37 +10439,6 @@
         },
         "deprecated": false
       },
-      "delete": {
-        "summary": "Delete",
-        "description": "",
-        "operationId": "groups-delete",
-        "parameters": [
-          {
-            "name": "slug",
-            "in": "path",
-            "description": "The group's slug",
-            "schema": {
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "204",
-            "content": {
-              "application/json": {
-                "examples": {
-                  "Result": {
-                    "value": ""
-                  }
-                }
-              }
-            }
-          }
-        },
-        "deprecated": false
-      },
       "patch": {
         "summary": "Update",
         "description": "",
@@ -10747,6 +10561,37 @@
             "description": "404",
             "content": {
               "text/plain": {
+                "examples": {
+                  "Result": {
+                    "value": ""
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false
+      },
+      "delete": {
+        "summary": "Delete",
+        "description": "",
+        "operationId": "groups-delete",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "description": "The group's slug",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "204",
+            "content": {
+              "application/json": {
                 "examples": {
                   "Result": {
                     "value": ""
@@ -10880,6 +10725,85 @@
           }
         },
         "deprecated": false
+      }
+    },
+    "/v3/workplace/integrations/integration/members/member/{type}/{slug}": {
+      "get": {
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "member": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "workplace_user",
+                            "invite",
+                            "group",
+                            "service_account"
+                          ]
+                        },
+                        "slug": {
+                          "type": "string"
+                        },
+                        "role": {
+                          "type": "object",
+                          "properties": {
+                            "identifier": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "type",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "workplace_user",
+                "invite",
+                "group",
+                "service_account"
+              ]
+            },
+            "required": true
+          },
+          {
+            "in": "path",
+            "name": "slug",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "description": "Member's slug"
+          },
+          {
+            "in": "query",
+            "name": "integration",
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "description": "Integration slug"
+          }
+        ],
+        "operationId": "get_v3-workplace-integrations-integration-members-member-type-slug"
       }
     },
     "/v3/workplace/integrations/integration/members/{type}/{slug}": {
@@ -11373,53 +11297,6 @@
         },
         "deprecated": false
       },
-      "delete": {
-        "summary": "Delete",
-        "description": "",
-        "operationId": "workplace_roles-delete",
-        "parameters": [
-          {
-            "name": "role",
-            "in": "path",
-            "description": "The role's unique identifier",
-            "schema": {
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "204",
-            "content": {
-              "application/json": {
-                "examples": {
-                  "Result": {
-                    "value": ""
-                  }
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "404",
-            "content": {
-              "application/json": {
-                "examples": {
-                  "Result": {
-                    "value": "{}"
-                  }
-                },
-                "schema": {
-                  "type": "object",
-                  "properties": {}
-                }
-              }
-            }
-          }
-        },
-        "deprecated": false
-      },
       "patch": {
         "summary": "Update",
         "description": "",
@@ -11504,6 +11381,53 @@
                         }
                       }
                     }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false
+      },
+      "delete": {
+        "summary": "Delete",
+        "description": "",
+        "operationId": "workplace_roles-delete",
+        "parameters": [
+          {
+            "name": "role",
+            "in": "path",
+            "description": "The role's unique identifier",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "204",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": ""
                   }
                 }
               }
@@ -12746,49 +12670,6 @@
         },
         "deprecated": false
       },
-      "delete": {
-        "summary": "Delete",
-        "description": "",
-        "operationId": "service_accounts-delete",
-        "parameters": [
-          {
-            "name": "slug",
-            "in": "path",
-            "description": "Slug of the service account",
-            "schema": {
-              "type": "string"
-            },
-            "required": true
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "204",
-            "content": {
-              "application/json": {
-                "examples": {
-                  "Result": {
-                    "value": ""
-                  }
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "404",
-            "content": {
-              "text/plain": {
-                "examples": {
-                  "Result": {
-                    "value": ""
-                  }
-                }
-              }
-            }
-          }
-        },
-        "deprecated": false
-      },
       "patch": {
         "summary": "Update",
         "description": "",
@@ -12895,6 +12776,49 @@
                         }
                       }
                     }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "404",
+            "content": {
+              "text/plain": {
+                "examples": {
+                  "Result": {
+                    "value": ""
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false
+      },
+      "delete": {
+        "summary": "Delete",
+        "description": "",
+        "operationId": "service_accounts-delete",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "description": "Slug of the service account",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "204",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": ""
                   }
                 }
               }
@@ -13206,84 +13130,6 @@
           }
         }
       },
-      "delete": {
-        "summary": "Delete",
-        "operationId": "tags-delete",
-        "deprecated": false,
-        "description": "Delete a tag. A tag can't be deleted while it's assigned to any project, so remove it from every project first. Requires the `tags_delete` workplace permission.",
-        "parameters": [
-          {
-            "name": "tag",
-            "in": "path",
-            "required": true,
-            "description": "The tag's slug.",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "The tag was deleted. The response has no body."
-          },
-          "400": {
-            "description": "The tag is assigned to one or more projects.",
-            "content": {
-              "application/json": {
-                "examples": {
-                  "Result": {
-                    "value": "{\n  \"messages\": [\n    \"This tag cannot be deleted because it is assigned to one or more projects.\"\n  ],\n  \"success\": false\n}"
-                  }
-                },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "messages": {
-                      "type": "array",
-                      "items": {
-                        "type": "string",
-                        "example": "This tag cannot be deleted because it is assigned to one or more projects."
-                      }
-                    },
-                    "success": {
-                      "type": "boolean",
-                      "example": false
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "The tag doesn't exist.",
-            "content": {
-              "application/json": {
-                "examples": {
-                  "Result": {
-                    "value": "{\n  \"messages\": [\n    \"Tag does not exist\"\n  ],\n  \"success\": false\n}"
-                  }
-                },
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "messages": {
-                      "type": "array",
-                      "items": {
-                        "type": "string",
-                        "example": "Tag does not exist"
-                      }
-                    },
-                    "success": {
-                      "type": "boolean",
-                      "example": false
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      },
       "patch": {
         "summary": "Update",
         "operationId": "tags-update",
@@ -13400,6 +13246,84 @@
                       "items": {
                         "type": "string",
                         "example": "You must specify name or color"
+                      }
+                    },
+                    "success": {
+                      "type": "boolean",
+                      "example": false
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The tag doesn't exist.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n  \"messages\": [\n    \"Tag does not exist\"\n  ],\n  \"success\": false\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "messages": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "example": "Tag does not exist"
+                      }
+                    },
+                    "success": {
+                      "type": "boolean",
+                      "example": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete",
+        "operationId": "tags-delete",
+        "deprecated": false,
+        "description": "Delete a tag. A tag can't be deleted while it's assigned to any project, so remove it from every project first. Requires the `tags_delete` workplace permission.",
+        "parameters": [
+          {
+            "name": "tag",
+            "in": "path",
+            "required": true,
+            "description": "The tag's slug.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The tag was deleted. The response has no body."
+          },
+          "400": {
+            "description": "The tag is assigned to one or more projects.",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n  \"messages\": [\n    \"This tag cannot be deleted because it is assigned to one or more projects.\"\n  ],\n  \"success\": false\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "messages": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "example": "This tag cannot be deleted because it is assigned to one or more projects."
                       }
                     },
                     "success": {
@@ -13820,13 +13744,10 @@
       }
     }
   },
-  "components": {
-    "securitySchemes": {
-      "bearerAuth": {
-        "type": "http",
-        "scheme": "bearer",
-        "description": "Doppler API token (CLI, personal, service, service-account, or audit)."
-      }
-    }
-  }
+  "x-readme": {
+    "headers": [],
+    "explorer-enabled": true,
+    "proxy-enabled": false
+  },
+  "x-readme-fauxas": true
 }

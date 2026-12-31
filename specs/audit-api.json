@@ -1,16 +1,3 @@
----
-updatedAt: 2025-05-29T17:02:10.000Z
-agentTools:
-  projectIndex: https://docs.doppler.com/llms.txt
----
-
-# Workplace Users
-
-Get all users of a workplace
-
-# OpenAPI definition
-
-```json
 {
   "openapi": "3.1.0",
   "info": {
@@ -36,6 +23,76 @@ Get all users of a workplace
     }
   ],
   "paths": {
+    "/v3/workplace": {
+      "get": {
+        "summary": "Workplace",
+        "description": "Get information about the workplace",
+        "operationId": "audit-get_workplace",
+        "parameters": [
+          {
+            "name": "settings",
+            "in": "query",
+            "description": "Return more information about workplace configuration, including whether SAML and SCIM are enabled.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "200",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Result": {
+                    "value": "{\n  \"workplace\": {\n    \"id\": \"188f5\",\n    \"name\": \"Test Workplace\",\n    \"billing_email\": \"billing@test.com\",\n    \"saml_enabled\": false,\n    \"scim_enabled\": false\n  },\n  \"success\": true\n}"
+                  }
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "workplace": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "188f5"
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "Test Workplace"
+                        },
+                        "billing_email": {
+                          "type": "string",
+                          "example": "billing@test.com"
+                        },
+                        "saml_enabled": {
+                          "type": "boolean",
+                          "example": false,
+                          "default": true
+                        },
+                        "scim_enabled": {
+                          "type": "boolean",
+                          "example": false,
+                          "default": true
+                        }
+                      }
+                    },
+                    "success": {
+                      "type": "boolean",
+                      "example": true,
+                      "default": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
     "/v3/workplace/users": {
       "get": {
         "summary": "Workplace Users",
@@ -158,4 +215,3 @@ Get all users of a workplace
   },
   "x-readme-fauxas": true
 }
-```
